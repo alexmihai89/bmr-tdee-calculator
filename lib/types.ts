@@ -179,23 +179,23 @@ export type SelectOption<T extends string> = {
 export const GOAL_OPTIONS: SelectOption<Goal>[] = [
   {
     value: "light_fat_loss",
-    label: "Slabire usoara",
-    description: "Deficit mic, potrivit pentru aderenta buna pe termen lung.",
+    label: "Slăbire ușoară",
+    description: "Deficit mic, potrivit pentru aderență bună pe termen lung.",
   },
   {
     value: "moderate_fat_loss",
-    label: "Slabire moderata",
-    description: "Deficit mai clar, dar fara abordari agresive.",
+    label: "Slăbire moderată",
+    description: "Deficit mai clar, dar fără abordări agresive.",
   },
   {
     value: "maintenance",
-    label: "Mentinere",
+    label: "Menținere",
     description: "Aport apropiat de consumul estimat zilnic.",
   },
   {
     value: "controlled_muscle_gain",
-    label: "Masa musculara controlata",
-    description: "Surplus mic, fara bulking agresiv.",
+    label: "Masă musculară controlată",
+    description: "Surplus mic, fără bulking agresiv.",
   },
 ];
 
@@ -204,31 +204,31 @@ export const DAILY_ACTIVITY_OPTIONS: SelectOption<DailyActivityLevel>[] = [
     value: "very_low",
     label: "Foarte redus",
     description:
-      "Zi cu foarte putina miscare in afara antrenamentelor. Predominant stat jos, deplasari minime.",
+      "Zi cu foarte puțină mișcare în afara antrenamentelor. Predominant stat jos, deplasări minime.",
   },
   {
     value: "low",
     label: "Redus",
     description:
-      "Zi usoara in afara antrenamentelor. Cateva deplasari, treburi simple, activitate generala redusa.",
+      "Zi ușoară în afara antrenamentelor. Câteva deplasări, treburi simple, activitate generală redusă.",
   },
   {
     value: "moderate",
     label: "Moderat",
     description:
-      "Zi obisnuita cu miscare moderata in afara antrenamentelor. Include activitati zilnice normale, dar nu sedintele de sala.",
+      "Zi obișnuită cu mișcare moderată în afara antrenamentelor. Include activități zilnice normale, dar nu ședințele de sală.",
   },
   {
     value: "active",
     label: "Activ",
     description:
-      "Zi activa in afara antrenamentelor. Mai multe deplasari, multa miscare usoara sau activitate constanta pe parcursul zilei.",
+      "Zi activă în afara antrenamentelor. Mai multe deplasări, multă mișcare ușoară sau activitate constantă pe parcursul zilei.",
   },
   {
     value: "very_active",
     label: "Foarte activ",
     description:
-      "Zi foarte activa in afara antrenamentelor. Multe deplasari, activitate fizica usoara sau moderata pe parcursul zilei. Nu include antrenamentele structurate.",
+      "Zi foarte activă în afara antrenamentelor. Multe deplasări, activitate fizică ușoară sau moderată pe parcursul zilei. Nu include antrenamentele structurate.",
   },
 ];
 
@@ -241,59 +241,59 @@ export const JOB_TYPE_OPTIONS: SelectOption<JobType>[] = [
   {
     value: "mixed",
     label: "Mixt",
-    description: "Combinatie intre stat jos, mers si activitate usoara.",
+    description: "Combinație între stat jos, mers și activitate ușoară.",
   },
   {
     value: "standing",
-    label: "Mult stat in picioare",
+    label: "Mult stat în picioare",
     description:
-      "Munca in picioare, cu miscare usoara. Pasii introdusi trebuie sa includa si pasii facuti la job.",
+      "Muncă în picioare, cu mișcare ușoară. Pașii introduși trebuie să includă și pașii făcuți la job.",
   },
   {
     value: "physical",
     label: "Fizic",
     description:
-      "Munca fizica sau activitate solicitanta. Calculatorul ajusteaza suprapunerea cu pasii introdusi.",
+      "Muncă fizică sau activitate solicitantă. Calculatorul ajustează suprapunerea cu pașii introduși.",
   },
 ];
 
 export const TRAINING_TYPE_OPTIONS: SelectOption<TrainingType>[] = [
   {
     value: "strength",
-    label: "Forta",
-    description: "Antrenament cu greutati, aparate sau exercitii de rezistenta.",
+    label: "Forță",
+    description: "Antrenament cu greutăți, aparate sau exerciții de rezistență.",
   },
   {
     value: "cardio",
     label: "Cardio",
-    description: "Alergare, bicicleta, eliptica, mers intens sau similar.",
+    description: "Alergare, bicicletă, eliptică, mers intens sau similar.",
   },
   {
     value: "mixed",
     label: "Mixt",
-    description: "Combinatie intre forta si cardio.",
+    description: "Combinație între forță și cardio.",
   },
   {
     value: "group_fitness",
     label: "Clase / group fitness",
-    description: "Clase de grup, circuit, functional sau aerobic.",
+    description: "Clase de grup, circuit, funcțional sau aerobic.",
   },
 ];
 
 export const TRAINING_INTENSITY_OPTIONS: SelectOption<TrainingIntensity>[] = [
   {
     value: "light",
-    label: "Usoara",
-    description: "Efort confortabil, respiratie controlata.",
+    label: "Ușoară",
+    description: "Efort confortabil, respirație controlată.",
   },
   {
     value: "moderate",
-    label: "Moderata",
+    label: "Moderată",
     description: "Efort clar, dar sustenabil.",
   },
   {
     value: "high",
-    label: "Ridicata",
+    label: "Ridicată",
     description: "Efort solicitant, intensitate mare sau pauze mai dese.",
   },
 ];

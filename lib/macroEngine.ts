@@ -75,15 +75,15 @@ function getMacroConfig(goal: Goal, workoutsPerWeek: number): MacroConfig {
 
 function validateMacroInput(input: MacroInput): void {
   if (!isValidPositiveNumber(input.weightKg)) {
-    throw new Error("Greutatea trebuie sa fie un numar pozitiv.");
+    throw new Error("Greutatea trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidPositiveNumber(input.targetCalories)) {
-    throw new Error("Targetul caloric trebuie sa fie un numar pozitiv.");
+    throw new Error("Targetul caloric trebuie să fie un număr pozitiv.");
   }
 
   if (!Number.isFinite(input.workoutsPerWeek) || input.workoutsPerWeek < 0) {
-    throw new Error("Numarul de antrenamente trebuie sa fie zero sau pozitiv.");
+    throw new Error("Numărul de antrenamente trebuie să fie zero sau pozitiv.");
   }
 
   if (
@@ -98,14 +98,14 @@ function validateMacroInput(input: MacroInput): void {
 
 function buildMacroExplanation(goal: Goal): string {
   if (goal === "light_fat_loss" || goal === "moderate_fat_loss") {
-    return "Proteina este setata putin mai sus pentru satietate si mentinerea masei musculare. Grasimile sunt pastrate intr-un interval realist, iar carbohidratii completeaza energia ramasa.";
+    return "Proteina este setată puțin mai sus pentru sațietate și menținerea masei musculare. Grăsimile sunt păstrate într-un interval realist, iar carbohidrații completează energia rămasă.";
   }
 
   if (goal === "controlled_muscle_gain") {
-    return "Proteina sustine dezvoltarea si mentinerea masei musculare, grasimile raman intr-un interval echilibrat, iar carbohidratii sustin energia pentru antrenamente.";
+    return "Proteina susține dezvoltarea și menținerea masei musculare, grăsimile rămân într-un interval echilibrat, iar carbohidrații susțin energia pentru antrenamente.";
   }
 
-  return "Macro-urile sunt estimate pentru un aport echilibrat. Proteina sustine masa musculara si satietatea, grasimile sustin functiile generale, iar carbohidratii completeaza energia zilnica.";
+  return "Macro-urile sunt estimate pentru un aport echilibrat. Proteina susține masa musculară și sațietatea, grăsimile susțin funcțiile generale, iar carbohidrații completează energia zilnică.";
 }
 
 export function calculateMacros(input: MacroInput): MacroResult {

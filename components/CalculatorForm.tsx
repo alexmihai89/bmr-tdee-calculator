@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CalculatorResults } from "@/components/CalculatorResults";
 import { MinimalIcon } from "@/components/MinimalIcon";
 import { calculateCalories } from "@/lib/calorieCalculator";
@@ -34,6 +34,18 @@ import {
 const initialInput: CalorieCalculatorInput = DEFAULT_INPUT;
 
 const lastInputStorageKey = "am-calorie-calculator-last-input";
+
+const FORM_SECTIONS = [
+  { id: "sec-personal", label: "01 Date" },
+  { id: "sec-goal", label: "02 Obiectiv" },
+  { id: "sec-activity", label: "03 Activitate" },
+  { id: "sec-training", label: "04 Antrenamente" },
+];
+
+// Peste aceste valori, un input singular sau combinat pare neobisnuit de mare.
+// Semnalam doar ca hint vizual (nu schimbam niciun calcul).
+const HIGH_STEPS_HINT_THRESHOLD = 25000;
+const HIGH_TRAINING_MINUTES_PER_WEEK_HINT_THRESHOLD = 900;
 
 /**
  * Resolves the input to start from: a shared link wins, then the last saved
@@ -75,43 +87,43 @@ const stepPresets = [
   {
     label: "Sedentar",
     value: 3000,
-    description: "foarte putina miscare",
+    description: "foarte puțină mișcare",
   },
   {
-    label: "Zi obisnuita",
+    label: "Zi obișnuită",
     value: 5000,
-    description: "sedentar, dar cu deplasari normale",
+    description: "sedentar, dar cu deplasări normale",
   },
   {
     label: "Moderat activ",
     value: 7500,
-    description: "miscare constanta in timpul zilei",
+    description: "mișcare constantă în timpul zilei",
   },
   {
     label: "Activ",
     value: 10000,
-    description: "multe deplasari zilnice",
+    description: "multe deplasări zilnice",
   },
 ];
 
 const trainingTypeGuidance: Record<TrainingType, string> = {
   strength:
-    "Forta: sala, aparate, gantere, haltere, exercitii cu greutatea corpului. Include pauze intre serii si consumul este de obicei moderat.",
+    "Forță: sală, aparate, gantere, haltere, exerciții cu greutatea corpului. Include pauze între serii și consumul este de obicei moderat.",
   cardio:
-    "Cardio: alergare, bicicleta, eliptica, rowing, mers intens. De obicei are consum mai constant pe durata antrenamentului.",
+    "Cardio: alergare, bicicletă, eliptică, rowing, mers intens. De obicei are consum mai constant pe durata antrenamentului.",
   mixed:
-    "Mixt: combinatie intre forta si cardio in aceeasi sedinta. Potrivit pentru antrenamente clasice de sala cu final cardio sau circuite moderate.",
+    "Mixt: combinație între forță și cardio în aceeași ședință. Potrivit pentru antrenamente clasice de sală cu final cardio sau circuite moderate.",
   group_fitness:
-    "Clase / group fitness: clase de grup, functional, aerobic, cycling, circuit. Consumul poate varia mult in functie de format si ritm.",
+    "Clase / group fitness: clase de grup, funcțional, aerobic, cycling, circuit. Consumul poate varia mult în funcție de format și ritm.",
 };
 
 const trainingIntensityGuidance: Record<TrainingIntensity, string> = {
   light:
-    "Usoara: poti vorbi relativ usor, pauzele sunt confortabile, nu simti ca te apropii de limita.",
+    "Ușoară: poți vorbi relativ ușor, pauzele sunt confortabile, nu simți că te apropii de limită.",
   moderate:
-    "Moderata: efort clar, respiratie mai intensa, dar poti sustine antrenamentul fara sa te epuizezi.",
+    "Moderată: efort clar, respirație mai intensă, dar poți susține antrenamentul fără să te epuizezi.",
   high:
-    "Ridicata: efort greu, respiratie puternica, pauze mai necesare, senzatie clara de solicitare mare.",
+    "Ridicată: efort greu, respirație puternică, pauze mai necesare, senzație clară de solicitare mare.",
 };
 
 function SectionHeader({
@@ -349,26 +361,74 @@ function GoalCardSelector({
   value: Goal;
   onChange: (value: Goal) => void;
 }) {
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function focusOption(index: number) {
+    const option = GOAL_OPTIONS[index];
+
+    if (!option) {
+      return;
+    }
+
+    onChange(option.value);
+    buttonRefs.current[index]?.focus();
+  }
+
+  function handleKeyDown(
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) {
+    const lastIndex = GOAL_OPTIONS.length - 1;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      focusOption(index === lastIndex ? 0 : index + 1);
+      return;
+    }
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      focusOption(index === 0 ? lastIndex : index - 1);
+      return;
+    }
+
+    if (event.key === "Home") {
+      event.preventDefault();
+      focusOption(0);
+      return;
+    }
+
+    if (event.key === "End") {
+      event.preventDefault();
+      focusOption(lastIndex);
+    }
+  }
+
   return (
     <div
       role="radiogroup"
       aria-label="Obiectiv principal"
       className="grid gap-3 sm:grid-cols-2"
     >
-      {GOAL_OPTIONS.map((option) => {
+      {GOAL_OPTIONS.map((option, index) => {
         const isSelected = value === option.value;
 
         return (
           <button
             key={option.value}
+            ref={(element) => {
+              buttonRefs.current[index] = element;
+            }}
             type="button"
             role="radio"
             aria-checked={isSelected}
+            tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(option.value)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
             className={
               isSelected
-                ? "rounded-3xl border border-blue-700/30 bg-blue-50 p-4 text-left shadow-sm"
-                : "rounded-3xl border border-neutral-200 bg-white p-4 text-left shadow-sm transition hover:border-blue-700/20 hover:bg-blue-50/40"
+                ? "rounded-3xl border border-blue-700/30 bg-blue-50 p-4 text-left shadow-sm outline-none focus-visible:ring-4 focus-visible:ring-blue-600/20"
+                : "rounded-3xl border border-neutral-200 bg-white p-4 text-left shadow-sm outline-none transition hover:border-blue-700/20 hover:bg-blue-50/40 focus-visible:ring-4 focus-visible:ring-blue-600/20"
             }
           >
             <div className="flex items-start justify-between gap-3">
@@ -430,12 +490,12 @@ function StepPresetButtons({
 
         <div>
           <p className="text-sm font-semibold text-neutral-950">
-            Nu stii cati pasi faci?
+            Nu știi câți pași faci?
           </p>
 
           <p className="mt-2 text-xs leading-5 text-neutral-500">
-            Alege o estimare conservatoare. Daca ai telefon sau ceas, foloseste
-            media reala pe 7-14 zile.
+            Alege o estimare conservatoare. Dacă ai telefon sau ceas, folosește
+            media reală pe 7-14 zile.
           </p>
         </div>
       </div>
@@ -477,7 +537,7 @@ function getErrorMessage(error: unknown): string {
     return error.message;
   }
 
-  return "A aparut o eroare la calcul. Verifica datele introduse si incearca din nou.";
+  return "A apărut o eroare la calcul. Verifică datele introduse și încearcă din nou.";
 }
 
 export function CalculatorForm() {
@@ -493,9 +553,63 @@ export function CalculatorForm() {
     !initialResolved.isUserData
   );
   const [isStale, setIsStale] = useState(false);
+  const [activeSection, setActiveSection] = useState(FORM_SECTIONS[0].id);
   const resultSectionRef = useRef<HTMLDivElement | null>(null);
 
   const hasTraining = input.workoutsPerWeek > 0;
+
+  const showStepsHint = input.averageStepsPerDay >= HIGH_STEPS_HINT_THRESHOLD;
+  const weeklyTrainingMinutes =
+    input.workoutsPerWeek * input.averageWorkoutDurationMinutes;
+  const showTrainingVolumeHint =
+    hasTraining &&
+    weeklyTrainingMinutes >= HIGH_TRAINING_MINUTES_PER_WEEK_HINT_THRESHOLD;
+
+  // Highlights the section the user is currently reading, so the progress bar
+  // and the in-form nav reflect real position instead of a static state.
+  useEffect(() => {
+    const elements = FORM_SECTIONS.map((section) =>
+      document.getElementById(section.id)
+    ).filter((element): element is HTMLElement => element !== null);
+
+    if (elements.length === 0) {
+      return;
+    }
+
+    const visibleIds = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        }
+
+        const firstVisible = FORM_SECTIONS.find((section) =>
+          visibleIds.has(section.id)
+        );
+
+        if (firstVisible) {
+          setActiveSection(firstVisible.id);
+        }
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+
+    for (const element of elements) {
+      observer.observe(element);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const activeIndex = Math.max(
+    0,
+    FORM_SECTIONS.findIndex((section) => section.id === activeSection)
+  );
 
   function updateInput<K extends keyof CalorieCalculatorInput>(
     key: K,
@@ -532,7 +646,16 @@ export function CalculatorForm() {
 
   function scrollToResults() {
     window.setTimeout(() => {
-      resultSectionRef.current?.scrollIntoView({
+      const element = resultSectionRef.current;
+
+      if (!element) {
+        return;
+      }
+
+      // Move focus to the results so keyboard and screen-reader users land
+      // there too, not just a visual scroll.
+      element.focus({ preventScroll: true });
+      element.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -596,8 +719,8 @@ export function CalculatorForm() {
               Calculator
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600">
-              Completeaza datele principale. Rezultatul este o estimare de
-              pornire, nu o valoare fixa.
+              Completează datele principale. Rezultatul este o estimare de
+              pornire, nu o valoare fixă.
             </p>
           </div>
 
@@ -606,31 +729,48 @@ export function CalculatorForm() {
           </div>
         </div>
 
-        <div className="mt-5 flex gap-1.5" aria-hidden="true">
-          <span className="h-1.5 flex-1 rounded-full bg-blue-600" />
-          <span className="h-1.5 flex-1 rounded-full bg-blue-600" />
-          <span className="h-1.5 flex-1 rounded-full bg-blue-200" />
-          <span className="h-1.5 flex-1 rounded-full bg-blue-200" />
+        <div
+          className="mt-5 flex gap-1.5"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={FORM_SECTIONS.length}
+          aria-valuenow={activeIndex + 1}
+          aria-label={`Secțiunea ${activeIndex + 1} din ${FORM_SECTIONS.length}: ${FORM_SECTIONS[activeIndex].label}`}
+        >
+          {FORM_SECTIONS.map((section, index) => (
+            <span
+              key={section.id}
+              className={
+                index <= activeIndex
+                  ? "h-1.5 flex-1 rounded-full bg-blue-600"
+                  : "h-1.5 flex-1 rounded-full bg-blue-200"
+              }
+            />
+          ))}
         </div>
 
         <nav
-          aria-label="Sectiuni formular"
+          aria-label="Secțiuni formular"
           className="sticky top-2 z-10 mt-4 -mx-1 flex gap-2 overflow-x-auto rounded-2xl border border-neutral-200 bg-white/90 px-2 py-2 backdrop-blur"
         >
-          {[
-            { id: "sec-personal", label: "01 Date" },
-            { id: "sec-goal", label: "02 Obiectiv" },
-            { id: "sec-activity", label: "03 Activitate" },
-            { id: "sec-training", label: "04 Antrenamente" },
-          ].map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="shrink-0 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-600 transition hover:border-blue-700/25 hover:bg-blue-50/60 hover:text-blue-800"
-            >
-              {section.label}
-            </a>
-          ))}
+          {FORM_SECTIONS.map((section) => {
+            const isActive = section.id === activeSection;
+
+            return (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={
+                  isActive
+                    ? "shrink-0 rounded-full border border-blue-700/30 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition"
+                    : "shrink-0 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-600 transition hover:border-blue-700/25 hover:bg-blue-50/60 hover:text-blue-800"
+                }
+              >
+                {section.label}
+              </a>
+            );
+          })}
         </nav>
 
         {errorMessage && (
@@ -640,7 +780,7 @@ export function CalculatorForm() {
             className="mt-5 rounded-3xl border border-amber-200 bg-amber-50 p-4"
           >
             <p className="text-sm font-semibold text-amber-950">
-              Verifica datele introduse
+              Verifică datele introduse
             </p>
             <p className="mt-1 text-sm leading-6 text-amber-900/75">
               {errorMessage}
@@ -653,14 +793,14 @@ export function CalculatorForm() {
             id="sec-personal"
             number="01"
             title="Date personale"
-            description="Aceste informatii sunt folosite pentru estimarea BMR prin formula Mifflin-St Jeor."
+            description="Aceste informații sunt folosite pentru estimarea BMR prin formula Mifflin-St Jeor."
           />
 
           <SelectField<Sex>
             label="Sex"
             value={input.sex}
             options={[
-              { value: "male", label: "Barbat" },
+              { value: "male", label: "Bărbat" },
               { value: "female", label: "Femeie" },
             ]}
             onChange={(value) => updateInput("sex", value)}
@@ -668,7 +808,7 @@ export function CalculatorForm() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <NumberField
-              label="Varsta"
+              label="Vârstă"
               value={input.age}
               min={14}
               max={90}
@@ -677,7 +817,7 @@ export function CalculatorForm() {
             />
 
             <NumberField
-              label="Inaltime"
+              label="Înălțime"
               value={input.heightCm}
               min={120}
               max={230}
@@ -701,7 +841,7 @@ export function CalculatorForm() {
             id="sec-goal"
             number="02"
             title="Obiectiv"
-            description="Alege directia principala. Calculatorul va seta deficitul, mentinerea sau surplusul intr-un mod conservator."
+            description="Alege direcția principală. Calculatorul va seta deficitul, menținerea sau surplusul într-un mod conservator."
           />
 
           <GoalCardSelector
@@ -712,38 +852,38 @@ export function CalculatorForm() {
           <SectionHeader
             id="sec-activity"
             number="03"
-            title="Activitate zilnica"
-            description="Pasii, jobul si miscarea generala sunt estimate separat pentru un TDEE mai realist."
+            title="Activitate zilnică"
+            description="Pașii, jobul și mișcarea generală sunt estimate separat pentru un TDEE mai realist."
           />
 
           <div className="rounded-3xl border border-blue-100 bg-blue-50/70 p-4">
             <p className="text-sm font-semibold text-blue-950">
-              De ce 3 intrebari despre activitate?
+              De ce 3 întrebări despre activitate?
             </p>
             <p className="mt-2 text-sm leading-6 text-blue-950/75">
-              Nivelul de miscare, pasii si tipul de job descriu aceeasi zi din
-              unghiuri diferite. Le intrebam separat ca estimarea sa fie mai
-              exacta, iar calculatorul ajusteaza automat suprapunerea dintre
-              ele. Nu aduna manual aceeasi activitate de doua ori.
+              Nivelul de mișcare, pașii și tipul de job descriu aceeași zi din
+              unghiuri diferite. Le întrebăm separat ca estimarea să fie mai
+              exactă, iar calculatorul ajustează automat suprapunerea dintre
+              ele. Nu aduna manual aceeași activitate de două ori.
             </p>
           </div>
 
           <SelectField<DailyActivityLevel>
-            label="Miscare zilnica generala"
+            label="Mișcare zilnică generală"
             value={input.dailyActivityLevel}
             options={DAILY_ACTIVITY_OPTIONS}
             onChange={(value) => updateInput("dailyActivityLevel", value)}
-            helperText="Alege nivelul care descrie ziua ta obisnuita in afara antrenamentelor. Daca ai introdus deja multi pasi, nu supraestima acest camp."
+            helperText="Alege nivelul care descrie ziua ta obișnuită în afara antrenamentelor. Dacă ai introdus deja mulți pași, nu supraestima acest câmp."
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
             <NumberField
-              label="Pasi medii pe zi"
+              label="Pași medii pe zi"
               value={input.averageStepsPerDay}
               min={0}
               max={40000}
-              suffix="pasi"
-              helperText="Pasii trebuie sa fie totalul din toata ziua, inclusiv mersul de la munca, deplasari si plimbari."
+              suffix="pași"
+              helperText="Pașii trebuie să fie totalul din toată ziua, inclusiv mersul de la muncă, deplasări și plimbări."
               onChange={(value) => updateInput("averageStepsPerDay", value)}
             />
 
@@ -752,9 +892,20 @@ export function CalculatorForm() {
               value={input.jobType}
               options={JOB_TYPE_OPTIONS}
               onChange={(value) => updateInput("jobType", value)}
-              helperText="Alege cat de solicitanta este munca ta obisnuita. Calculatorul ajusteaza automat suprapunerea dintre pasi, job si activitate."
+              helperText="Alege cât de solicitantă este munca ta obișnuită. Calculatorul ajustează automat suprapunerea dintre pași, job și activitate."
             />
           </div>
+
+          {showStepsHint && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-sm leading-6 text-blue-950/80"
+            >
+              Ai introdus foarte mulți pași. Verifică să fie media reală pe 7-14
+              zile — valorile foarte mari pot umfla estimarea.
+            </div>
+          )}
 
           <StepPresetButtons
             currentSteps={input.averageStepsPerDay}
@@ -765,7 +916,7 @@ export function CalculatorForm() {
             id="sec-training"
             number="04"
             title="Antrenamente"
-            description="Antrenamentele sunt calculate separat si apoi transformate in medie zilnica saptamanala."
+            description="Antrenamentele sunt calculate separat și apoi transformate în medie zilnică săptămânală."
           />
 
           <div className="rounded-[2rem] border border-neutral-200 bg-neutral-50/80 p-5">
@@ -780,7 +931,7 @@ export function CalculatorForm() {
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-neutral-600">
-                  Daca nu te antrenezi momentan, seteaza 0. Calculatorul va
+                  Dacă nu te antrenezi momentan, setează 0. Calculatorul va
                   exclude automat caloriile din antrenamente.
                 </p>
               </div>
@@ -788,11 +939,11 @@ export function CalculatorForm() {
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <NumberField
-                label="Antrenamente / saptamana"
+                label="Antrenamente / săptămână"
                 value={input.workoutsPerWeek}
                 min={0}
                 max={14}
-                helperText="Pune 0 daca nu ai antrenamente structurate."
+                helperText="Pune 0 dacă nu ai antrenamente structurate."
                 onChange={updateWorkoutsPerWeek}
               />
 
@@ -803,7 +954,7 @@ export function CalculatorForm() {
                   min={0}
                   max={240}
                   suffix="min"
-                  helperText="Durata efectiva aproximativa, nu timpul total petrecut in sala."
+                  helperText="Durata efectivă aproximativă, nu timpul total petrecut în sală."
                   onChange={(value) =>
                     updateInput("averageWorkoutDurationMinutes", value)
                   }
@@ -816,8 +967,8 @@ export function CalculatorForm() {
                 <p className="text-sm leading-6 text-neutral-600">
                   Pentru acest profil, antrenamentele sunt calculate ca{" "}
                   <span className="font-semibold text-neutral-950">0 kcal</span>
-                  . TDEE-ul va fi estimat doar din BMR, activitate zilnica,
-                  pasi si tipul de job.
+                  . TDEE-ul va fi estimat doar din BMR, activitate zilnică,
+                  pași și tipul de job.
                 </p>
               </div>
             )}
@@ -849,11 +1000,23 @@ export function CalculatorForm() {
                 <div className="rounded-3xl border border-blue-100 bg-blue-50/70 p-4">
                   <p className="text-sm leading-6 text-blue-950/75">
                     Intensitatea este o estimare. Pentru majoritatea oamenilor,
-                    „moderata” este alegerea potrivita daca antrenamentul este
-                    solicitant, dar sustenabil. Alege „ridicata” doar daca
-                    sedintele sunt constant grele si bine sustinute.
+                    „moderată” este alegerea potrivită dacă antrenamentul este
+                    solicitant, dar sustenabil. Alege „ridicată” doar dacă
+                    ședințele sunt constant grele și bine susținute.
                   </p>
                 </div>
+
+                {showTrainingVolumeHint && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-3xl border border-blue-200 bg-blue-50/70 p-4 text-sm leading-6 text-blue-950/80"
+                  >
+                    Volumul de antrenament introdus pare foarte mare. Verifică
+                    numărul de ședințe și durata medie — combinațiile extreme
+                    pot umfla estimarea.
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -864,8 +1027,8 @@ export function CalculatorForm() {
               aria-live="polite"
               className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
             >
-              Ai modificat datele. Apasa „Calculeaza rezultatul” ca rezultatele
-              sa reflecte valorile noi.
+              Ai modificat datele. Apasă „Calculează rezultatul” ca rezultatele
+              să reflecte valorile noi.
             </div>
           )}
 
@@ -878,7 +1041,7 @@ export function CalculatorForm() {
                   : "rounded-2xl bg-blue-700 px-5 py-4 text-base font-semibold text-white shadow-lg shadow-blue-900/10 transition hover:bg-blue-600"
               }
             >
-              Calculeaza rezultatul
+              Calculează rezultatul
             </button>
 
             <button
@@ -886,13 +1049,17 @@ export function CalculatorForm() {
               onClick={handleReset}
               className="rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-base font-semibold text-neutral-700 shadow-sm transition hover:border-neutral-300 hover:bg-neutral-50"
             >
-              Reseteaza
+              Resetează
             </button>
           </div>
         </div>
       </form>
 
-      <div ref={resultSectionRef} className="scroll-mt-6 md:scroll-mt-10">
+      <div
+        ref={resultSectionRef}
+        tabIndex={-1}
+        className="scroll-mt-6 outline-none md:scroll-mt-10"
+      >
         <CalculatorResults
           result={result}
           isExampleResult={isExampleResult}

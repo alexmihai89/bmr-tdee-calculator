@@ -41,18 +41,18 @@ function buildResultWarnings(params: {
   ) {
     warnings.push({
       level: "caution",
-      title: "Macro-urile nu se incadreaza exact in target",
+      title: "Macro-urile nu se încadrează exact în target",
       message:
-        "La acest target caloric, proteinele si grasimile recomandate acopera deja aproape tot necesarul, iar carbohidratii raman foarte putini sau zero. Trateaza macro-urile ca reper, prioritizeaza proteina si, daca tinta ti se pare prea joasa, cere ghidaj specializat.",
+        "La acest target caloric, proteinele și grăsimile recomandate acoperă deja aproape tot necesarul, iar carbohidrații rămân foarte puțini sau zero. Tratează macro-urile ca reper, prioritizează proteina și, dacă ținta ți se pare prea joasă, cere ghidaj specializat.",
     });
   }
 
   if (params.estimatedTdee > IMPLAUSIBLE_TDEE_THRESHOLD) {
     warnings.push({
       level: "info",
-      title: "Valori neobisnuit de mari",
+      title: "Valori neobișnuit de mari",
       message:
-        "Estimarile par neobisnuit de mari pentru o zi obisnuita. Verifica datele introduse, mai ales greutatea, pasii si numarul sau durata antrenamentelor, fiindca valori extreme combinate pot umfla estimarea.",
+        "Estimările par neobișnuit de mari pentru o zi obișnuită. Verifică datele introduse, mai ales greutatea, pașii și numărul sau durata antrenamentelor, fiindcă valori extreme combinate pot umfla estimarea.",
     });
   }
 
@@ -73,9 +73,9 @@ function calculateHydration(input: CalorieCalculatorInput): HydrationResult {
       max: maxMl / 1000,
     },
     explanation:
-      "Hidratarea recomandata este estimata simplu, pornind de la aproximativ 30-40 ml / kg corp / zi. Este un reper general, nu o regula fixa.",
+      "Hidratarea recomandată este estimată simplu, pornind de la aproximativ 30-40 ml / kg corp / zi. Este un reper general, nu o regulă fixă.",
     adjustmentNote:
-      "In zilele cu antrenamente, caldura, transpiratie ridicata sau aport mare de proteine si fibre, poate fi nevoie de putin mai multa apa si de o distributie mai buna pe parcursul zilei.",
+      "În zilele cu antrenamente, căldură, transpirație ridicată sau aport mare de proteine și fibre, poate fi nevoie de puțin mai multă apă și de o distribuție mai bună pe parcursul zilei.",
   };
 }
 

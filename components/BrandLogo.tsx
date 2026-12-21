@@ -32,11 +32,11 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
 
         <div>
           <p className="text-sm font-semibold text-neutral-900">
-            Creat pentru educatie nutritionala si fitness
+            Creat pentru educație nutrițională și fitness
           </p>
 
           <p className="mt-1 text-xs leading-5 text-neutral-500">
-            Estimari realiste, explicatii simple si ajustari treptate.
+            Estimări realiste, explicații simple și ajustări treptate.
           </p>
 
           <a
@@ -84,14 +84,14 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
         </a>
 
         <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600">
-          Calculator BMR / TDEE construit pentru estimari realiste, clare si
-          usor de folosit.
+          Calculator BMR / TDEE construit pentru estimări realiste, clare și
+          ușor de folosit.
         </p>
 
         <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-500">
-          Pe intelesul tuturor: estimeaza rata metabolica bazala (caloriile
-          arse in repaus) si necesarul energetic zilnic total (cat consumi
-          intr-o zi).
+          Pe înțelesul tuturor: estimează rata metabolică bazală (caloriile
+          arse în repaus) și necesarul energetic zilnic total (cât consumi
+          într-o zi).
         </p>
       </div>
     </div>

@@ -89,11 +89,11 @@ export function CalculatorGate({ children }: { children: React.ReactNode }) {
       </div>
 
       <h2 className="mt-4 text-2xl font-semibold tracking-tight text-neutral-950">
-        Confirma disclaimerul ca sa incepi
+        Confirmă disclaimerul ca să începi
       </h2>
 
       <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-neutral-600">
-        Calculatorul se deblocheaza dupa ce citesti si confirmi disclaimerul de
+        Calculatorul se deblochează după ce citești și confirmi disclaimerul de
         la finalul paginii. Apoi te aducem direct la primele date de completat.
       </p>
 
@@ -137,22 +137,22 @@ export function DisclaimerSection() {
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">
-            Inainte sa folosesti calculatorul
+            Înainte să folosești calculatorul
           </p>
 
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
-            Disclaimer si acord de utilizare
+            Disclaimer și acord de utilizare
           </h2>
 
           <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-600">
-            Te rugam sa citesti informatiile de mai jos inainte de a folosi
-            calculatorul. Scopul este sa intelegi corect rezultatele si limitele
-            estimarii.
+            Te rugăm să citești informațiile de mai jos înainte de a folosi
+            calculatorul. Scopul este să înțelegi corect rezultatele și limitele
+            estimării.
           </p>
         </div>
 
         <div className="w-fit rounded-full border border-blue-700/15 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-800">
-          Estimari educationale
+          Estimări educaționale
         </div>
       </div>
 
@@ -163,14 +163,14 @@ export function DisclaimerSection() {
           </div>
 
           <h3 className="mt-4 text-base font-semibold text-neutral-950">
-            Rezultatele sunt estimari
+            Rezultatele sunt estimări
           </h3>
 
           <p className="mt-2 text-sm leading-6 text-neutral-500">
-            Acest calculator ofera estimari orientative pentru BMR, TDEE,
-            calorii tinta, macro-uri si hidratare. Rezultatele nu reprezinta
+            Acest calculator oferă estimări orientative pentru BMR, TDEE,
+            calorii țintă, macro-uri și hidratare. Rezultatele nu reprezintă
             diagnostic medical, plan alimentar personalizat sau recomandare
-            clinica.
+            clinică.
           </p>
         </div>
 
@@ -184,9 +184,9 @@ export function DisclaimerSection() {
           </h3>
 
           <p className="mt-2 text-sm leading-6 text-neutral-500">
-            Consumul real poate varia in functie de metabolism, somn, stres,
-            retentie de apa, acuratetea pasilor, intensitatea reala a
-            antrenamentelor si aderenta.
+            Consumul real poate varia în funcție de metabolism, somn, stres,
+            retenție de apă, acuratețea pașilor, intensitatea reală a
+            antrenamentelor și aderență.
           </p>
         </div>
 
@@ -200,10 +200,10 @@ export function DisclaimerSection() {
           </h3>
 
           <p className="mt-2 text-sm leading-6 text-amber-900/75">
-            Daca ai diabet, esti insarcinata, ai afectiuni metabolice, urmezi
-            tratamente medicale, ai istoric de tulburari alimentare sau simptome
-            neobisnuite, cere sfatul unui medic sau nutritionist inainte de a
-            urma o tinta calorica.
+            Dacă ai diabet, ești însărcinată, ai afecțiuni metabolice, urmezi
+            tratamente medicale, ai istoric de tulburări alimentare sau simptome
+            neobișnuite, cere sfatul unui medic sau nutriționist înainte de a
+            urma o țintă calorică.
           </p>
         </div>
       </div>
@@ -218,15 +218,15 @@ export function DisclaimerSection() {
           />
 
           <span className="text-sm leading-6 text-neutral-700">
-            Am inteles ca rezultatele sunt estimari educationale si ca le voi
-            folosi ca punct de pornire, nu ca recomandare medicala sau plan
+            Am înțeles că rezultatele sunt estimări educaționale și că le voi
+            folosi ca punct de pornire, nu ca recomandare medicală sau plan
             alimentar personalizat.
           </span>
         </label>
 
         <button
           type="button"
-          aria-disabled={!isChecked}
+          disabled={!isChecked}
           onClick={handleContinue}
           className={
             isChecked
@@ -234,7 +234,7 @@ export function DisclaimerSection() {
               : "cursor-not-allowed rounded-2xl bg-neutral-200 px-5 py-4 text-base font-semibold text-neutral-400"
           }
         >
-          Continua catre calculator
+          Continuă către calculator
         </button>
       </div>
     </div>
