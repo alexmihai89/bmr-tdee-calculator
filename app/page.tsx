@@ -256,12 +256,13 @@ export default function Home() {
                   href="https://www.instagram.com/alecsmihai?igsh=YjQ2MHB1dXpsc3hq&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram: @alecsmihai"
                   className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-700 shadow-sm transition hover:border-blue-700/25 hover:bg-blue-50/50"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-                    <MinimalIcon name="info" className="h-4 w-4" />
+                    <MinimalIcon name="instagram" className="h-4 w-4" />
                   </span>
-                  Instagram: @alecsmihai
+                  @alecsmihai
                 </a>
 
                 <a

@@ -12,6 +12,7 @@ type IconName =
   | "target"
   | "warning"
   | "check"
+  | "instagram"
   | "info";
 
 type MinimalIconProps = {
@@ -144,6 +145,16 @@ export function MinimalIcon({
     return (
       <svg {...commonProps}>
         <path d="m5 12 4.2 4L19 6" />
+      </svg>
+    );
+  }
+
+  if (name === "instagram") {
+    return (
+      <svg {...commonProps}>
+        <rect x="4" y="4" width="16" height="16" rx="5" />
+        <circle cx="12" cy="12" r="3.4" />
+        <path d="M16.6 7.4h.01" />
       </svg>
     );
   }

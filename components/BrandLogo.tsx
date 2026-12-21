@@ -1,6 +1,7 @@
 // components/BrandLogo.tsx
 
 import Image from "next/image";
+import { MinimalIcon } from "@/components/MinimalIcon";
 
 const gymWebsiteUrl = "https://salabrick.ro/";
 const instagramUrl =
@@ -78,9 +79,11 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
           href={instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex rounded-full border border-blue-700/15 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800 transition hover:border-blue-700/30 hover:bg-blue-100"
+          aria-label="Instagram: @alecsmihai"
+          className="mt-3 inline-flex items-center gap-2 rounded-full border border-blue-700/15 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800 transition hover:border-blue-700/30 hover:bg-blue-100"
         >
-          Instagram: @alecsmihai
+          <MinimalIcon name="instagram" className="h-4 w-4" />
+          @alecsmihai
         </a>
 
         <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600">
