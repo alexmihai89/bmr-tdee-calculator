@@ -15,25 +15,25 @@ type ExplanationInput = {
 
 function getGoalLabel(goal: Goal): string {
   if (goal === "light_fat_loss") {
-    return "slabire usoara";
+    return "slăbire ușoară";
   }
 
   if (goal === "moderate_fat_loss") {
-    return "slabire moderata";
+    return "slăbire moderată";
   }
 
   if (goal === "maintenance") {
-    return "mentinere";
+    return "menținere";
   }
 
-  return "masa musculara controlata";
+  return "masă musculară controlată";
 }
 
 function buildSummary(input: ExplanationInput): string {
   const goalLabel = getGoalLabel(input.input.goal);
 
   if (input.input.goal === "maintenance") {
-    return `Estimarea ta de mentinere este de aproximativ ${input.estimatedTdee} kcal pe zi. Pentru obiectivul de ${goalLabel}, tinta recomandata ramane aproape de acest nivel, cu un interval flexibil pentru zile mai active sau mai usoare.`;
+    return `Estimarea ta de menținere este de aproximativ ${input.estimatedTdee} kcal pe zi. Pentru obiectivul de ${goalLabel}, ținta recomandată rămâne aproape de acest nivel, cu un interval flexibil pentru zile mai active sau mai ușoare.`;
   }
 
   if (
@@ -42,20 +42,20 @@ function buildSummary(input: ExplanationInput): string {
   ) {
     const monthlyChange = Math.abs(input.estimatedMonthlyWeightChangeKg);
 
-    return `Pentru obiectivul de ${goalLabel}, tinta recomandata este de aproximativ ${input.targetCalories} kcal pe zi. Pe baza acestei estimari, ritmul teoretic de scadere poate fi in jur de ${monthlyChange} kg pe luna, dar rezultatul real poate varia in functie de aderenta, retentie de apa, somn, stres si nivelul real de activitate.`;
+    return `Pentru obiectivul de ${goalLabel}, ținta recomandată este de aproximativ ${input.targetCalories} kcal pe zi. Pe baza acestei estimări, ritmul teoretic de scădere poate fi în jur de ${monthlyChange} kg pe lună, dar rezultatul real poate varia în funcție de aderență, retenție de apă, somn, stres și nivelul real de activitate.`;
   }
 
   const monthlyChange = Math.abs(input.estimatedMonthlyWeightChangeKg);
 
-  return `Pentru obiectivul de ${goalLabel}, tinta recomandata este de aproximativ ${input.targetCalories} kcal pe zi. Surplusul este intentionat moderat, pentru a sustine progresul fara o crestere agresiva a greutatii corporale. Ritmul estimativ de ${monthlyChange} kg pe luna se refera la greutatea corporala totala, nu exclusiv la masa musculara. O parte din variatie poate veni din glicogen, apa si continut digestiv.`;
+  return `Pentru obiectivul de ${goalLabel}, ținta recomandată este de aproximativ ${input.targetCalories} kcal pe zi. Surplusul este intenționat moderat, pentru a susține progresul fără o creștere agresivă a greutății corporale. Ritmul estimativ de ${monthlyChange} kg pe lună se referă la greutatea corporală totală, nu exclusiv la masa musculară. O parte din variație poate veni din glicogen, apă și conținut digestiv.`;
 }
 
 function buildAdjustmentAdvice(): string {
-  return "Foloseste acest rezultat ca punct de pornire timp de 2-3 saptamani. Urmareste media greutatii, circumferintele, energia, performanta la antrenamente si cat de usor poti respecta planul. Daca greutatea nu se misca in directia dorita, ajusteaza cu 100-200 kcal pe zi.";
+  return "Folosește acest rezultat ca punct de pornire timp de 2-3 săptămâni. Urmărește media greutății, circumferințele, energia, performanța la antrenamente și cât de ușor poți respecta planul. Dacă greutatea nu se mișcă în direcția dorită, ajustează cu 100-200 kcal pe zi.";
 }
 
 function buildSafetyNote(): string {
-  return "Calculatorul ofera estimari, nu diagnostic medical. Daca exista diabet, sarcina, afectiuni metabolice, tratamente medicale, tulburari alimentare sau simptome neobisnuite, este recomandat consult cu medic sau nutritionist.";
+  return "Calculatorul oferă estimări, nu diagnostic medical. Dacă există diabet, sarcină, afecțiuni metabolice, tratamente medicale, tulburări alimentare sau simptome neobișnuite, este recomandat consult cu medic sau nutriționist.";
 }
 
 export function buildExplanation(input: ExplanationInput): ExplanationResult {

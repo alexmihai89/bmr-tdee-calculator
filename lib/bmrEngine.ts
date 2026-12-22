@@ -21,27 +21,27 @@ export function validateBmrInput(input: BmrInput): void {
   }
 
   if (!isValidPositiveNumber(input.age)) {
-    throw new Error("Varsta trebuie sa fie un numar pozitiv.");
+    throw new Error("Vârsta trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidPositiveNumber(input.heightCm)) {
-    throw new Error("Inaltimea trebuie sa fie un numar pozitiv.");
+    throw new Error("Înălțimea trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidPositiveNumber(input.weightKg)) {
-    throw new Error("Greutatea trebuie sa fie un numar pozitiv.");
+    throw new Error("Greutatea trebuie să fie un număr pozitiv.");
   }
 
   if (input.age < 14 || input.age > 90) {
-    throw new Error("Calculatorul este gandit pentru persoane intre 14 si 90 de ani.");
+    throw new Error("Calculatorul este gândit pentru persoane între 14 și 90 de ani.");
   }
 
   if (input.heightCm < 120 || input.heightCm > 230) {
-    throw new Error("Inaltimea introdusa pare in afara intervalului obisnuit.");
+    throw new Error("Înălțimea introdusă pare în afara intervalului obișnuit.");
   }
 
   if (input.weightKg < 35 || input.weightKg > 250) {
-    throw new Error("Greutatea introdusa pare in afara intervalului obisnuit.");
+    throw new Error("Greutatea introdusă pare în afara intervalului obișnuit.");
   }
 }
 

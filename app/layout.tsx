@@ -6,21 +6,21 @@ import "./globals.css";
 
 const displayFont = Bricolage_Grotesque({
   variable: "--font-display",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const bodyFont = Public_Sans({
   variable: "--font-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://calculator-bmr-tdee.vercel.app/"),
-  title: "BMR TDEE Calculator | Rata metabolica si necesar caloric",
+  title: "BMR TDEE Calculator | Rata metabolică și necesar caloric",
   description:
-    "Calculator simplu pentru estimarea BMR, TDEE, calorii tinta, macro-uri si hidratare in functie de activitate zilnica, pasi, job, antrenamente si obiectiv.",
+    "Calculator simplu pentru estimarea BMR, TDEE, calorii țintă, macro-uri și hidratare în funcție de activitate zilnică, pași, job, antrenamente și obiectiv.",
   keywords: [
     "BMR TDEE Calculator",
     "Alexandru Mihai",
@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     "calculator calorii",
     "macro-uri",
     "hidratare",
-    "slabire",
-    "mentinere",
-    "masa musculara",
+    "slăbire",
+    "menținere",
+    "masă musculară",
     "fitness",
-    "nutritie",
+    "nutriție",
   ],
   authors: [
     {
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "BMR TDEE Calculator | Rata metabolica si necesar caloric",
+    title: "BMR TDEE Calculator | Rata metabolică și necesar caloric",
     description:
-      "Estimeaza BMR, TDEE, calorii tinta, macro-uri si hidratare pe baza activitatii zilnice, pasilor, jobului si antrenamentelor.",
+      "Estimează BMR, TDEE, calorii țintă, macro-uri și hidratare pe baza activității zilnice, pașilor, jobului și antrenamentelor.",
     type: "website",
     locale: "ro_RO",
     url: "https://calculator-bmr-tdee.vercel.app/",
@@ -73,9 +73,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BMR TDEE Calculator | Rata metabolica si necesar caloric",
+    title: "BMR TDEE Calculator | Rata metabolică și necesar caloric",
     description:
-      "Estimeaza BMR, TDEE, calorii tinta, macro-uri si hidratare pe baza activitatii zilnice, pasilor, jobului si antrenamentelor.",
+      "Estimează BMR, TDEE, calorii țintă, macro-uri și hidratare pe baza activității zilnice, pașilor, jobului și antrenamentelor.",
   },
 };
 

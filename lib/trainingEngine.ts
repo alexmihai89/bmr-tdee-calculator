@@ -39,22 +39,22 @@ function isValidNumber(value: number): boolean {
 
 export function validateTrainingInput(input: TrainingInput): void {
   if (!isValidNumber(input.weightKg) || input.weightKg <= 0) {
-    throw new Error("Greutatea trebuie sa fie un numar pozitiv.");
+    throw new Error("Greutatea trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidNumber(input.workoutsPerWeek) || input.workoutsPerWeek < 0) {
-    throw new Error("Numarul de antrenamente pe saptamana trebuie sa fie zero sau pozitiv.");
+    throw new Error("Numărul de antrenamente pe săptămână trebuie să fie zero sau pozitiv.");
   }
 
   if (input.workoutsPerWeek > 14) {
-    throw new Error("Numarul de antrenamente pe saptamana pare prea mare.");
+    throw new Error("Numărul de antrenamente pe săptămână pare prea mare.");
   }
 
   if (
     !isValidNumber(input.averageWorkoutDurationMinutes) ||
     input.averageWorkoutDurationMinutes < 0
   ) {
-    throw new Error("Durata antrenamentului trebuie sa fie zero sau un numar pozitiv.");
+    throw new Error("Durata antrenamentului trebuie să fie zero sau un număr pozitiv.");
   }
 
   if (input.averageWorkoutDurationMinutes > 240) {
@@ -66,7 +66,7 @@ export function validateTrainingInput(input: TrainingInput): void {
   }
 
   if (!(input.trainingIntensity in TRAINING_INTENSITY_MULTIPLIER)) {
-    throw new Error("Intensitatea antrenamentului nu este valida.");
+    throw new Error("Intensitatea antrenamentului nu este validă.");
   }
 }
 

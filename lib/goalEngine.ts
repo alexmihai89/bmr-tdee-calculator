@@ -42,9 +42,9 @@ function buildWarnings(params: {
   if (params.targetCalories < params.bmr) {
     warnings.push({
       level: "important",
-      title: "Tinta calorica este sub BMR",
+      title: "Ținta calorică este sub BMR",
       message:
-        "Targetul calculat este sub metabolismul bazal estimat. Pentru publicul general, aceasta abordare poate fi greu de sustinut si nu este prima optiune recomandata. Alege slabire usoara sau creste usor caloriile, mai ales daca apar oboseala mare, foame excesiva, scaderea performantei sau aderenta slaba.",
+        "Targetul calculat este sub metabolismul bazal estimat. Pentru publicul general, această abordare poate fi greu de susținut și nu este prima opțiune recomandată. Alege slăbire ușoară sau crește ușor caloriile, mai ales dacă apar oboseală mare, foame excesivă, scăderea performanței sau aderență slabă.",
     });
   }
 
@@ -57,7 +57,7 @@ function buildWarnings(params: {
       level: "important",
       title: "Deficit caloric prea agresiv",
       message:
-        "Tinta calculata pare sa creeze un deficit mai mare de 25%. Pentru majoritatea oamenilor, o abordare mai moderata este mai usor de mentinut si mai sigura pe termen lung.",
+        "Ținta calculată pare să creeze un deficit mai mare de 25%. Pentru majoritatea oamenilor, o abordare mai moderată este mai ușor de menținut și mai sigură pe termen lung.",
     });
   }
 
@@ -68,9 +68,9 @@ function buildWarnings(params: {
   ) {
     warnings.push({
       level: "caution",
-      title: "Tinta calorica joasa",
+      title: "Ținta calorică joasă",
       message:
-        "Tinta calorica este destul de joasa. Daca exista istoric medical, tratamente, diabet, tulburari alimentare sau simptome neplacute, este recomandat consult cu medic sau nutritionist.",
+        "Ținta calorică este destul de joasă. Dacă există istoric medical, tratamente, diabet, tulburări alimentare sau simptome neplăcute, este recomandat consult cu medic sau nutriționist.",
     });
   }
 
@@ -82,7 +82,7 @@ function buildWarnings(params: {
       level: "caution",
       title: "Surplus posibil prea mare",
       message:
-        "Pentru masa musculara controlata, un surplus mic este de obicei mai potrivit decat o crestere agresiva a caloriilor.",
+        "Pentru masă musculară controlată, un surplus mic este de obicei mai potrivit decât o creștere agresivă a caloriilor.",
     });
   }
 
@@ -91,11 +91,11 @@ function buildWarnings(params: {
 
 export function validateGoalInput(input: GoalInput): void {
   if (!isValidPositiveNumber(input.estimatedTdee)) {
-    throw new Error("TDEE trebuie sa fie un numar pozitiv.");
+    throw new Error("TDEE trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidPositiveNumber(input.bmr)) {
-    throw new Error("BMR trebuie sa fie un numar pozitiv.");
+    throw new Error("BMR trebuie să fie un număr pozitiv.");
   }
 
   if (

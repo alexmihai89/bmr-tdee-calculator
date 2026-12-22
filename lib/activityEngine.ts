@@ -41,21 +41,21 @@ function isValidNumber(value: number): boolean {
 
 export function validateActivityInput(input: ActivityInput): void {
   if (!isValidNumber(input.weightKg) || input.weightKg <= 0) {
-    throw new Error("Greutatea trebuie sa fie un numar pozitiv.");
+    throw new Error("Greutatea trebuie să fie un număr pozitiv.");
   }
 
   if (!isValidNumber(input.averageStepsPerDay) || input.averageStepsPerDay < 0) {
-    throw new Error("Numarul de pasi trebuie sa fie zero sau un numar pozitiv.");
+    throw new Error("Numărul de pași trebuie să fie zero sau un număr pozitiv.");
   }
 
   if (input.averageStepsPerDay > 40000) {
     throw new Error(
-      "Numarul de pasi introdus pare foarte mare pentru o medie zilnica."
+      "Numărul de pași introdus pare foarte mare pentru o medie zilnică."
     );
   }
 
   if (!(input.dailyActivityLevel in ACTIVITY_LEVEL_CALORIES_PER_KG)) {
-    throw new Error("Nivelul de activitate zilnica nu este valid.");
+    throw new Error("Nivelul de activitate zilnică nu este valid.");
   }
 
   if (!(input.jobType in JOB_CALORIES_PER_KG)) {

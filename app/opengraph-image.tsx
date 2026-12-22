@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
                 letterSpacing: "-0.05em",
               }}
             >
-              BMR, TDEE, calorii si macro-uri
+              BMR, TDEE, calorii și macro-uri
             </div>
           </div>
 
@@ -102,8 +102,8 @@ export default function OpenGraphImage() {
               color: "#d4d4d4",
             }}
           >
-            Estimari realiste pentru BMR, TDEE, activitate, antrenamente,
-            hidratare si obiectiv.
+            Estimări realiste pentru BMR, TDEE, activitate, antrenamente,
+            hidratare și obiectiv.
           </div>
 
           <div

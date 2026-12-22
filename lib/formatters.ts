@@ -24,7 +24,7 @@ export function formatKilograms(value: number): string {
 }
 
 export function formatSteps(value: number): string {
-  return `${Math.round(value).toLocaleString("ro-RO")} pasi`;
+  return `${Math.round(value).toLocaleString("ro-RO")} pași`;
 }
 
 export function formatPercent(value: number): string {

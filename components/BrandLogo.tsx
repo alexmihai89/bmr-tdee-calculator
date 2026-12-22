@@ -1,6 +1,8 @@
 // components/BrandLogo.tsx
 
 import Image from "next/image";
+import { HeroGraphic } from "@/components/HeroGraphic";
+import { MinimalIcon } from "@/components/MinimalIcon";
 
 const gymWebsiteUrl = "https://salabrick.ro/";
 const instagramUrl =
@@ -19,24 +21,24 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Deschide site-ul Sala Brick Fitness Brothers"
-          className="relative h-16 w-48 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-[0_16px_50px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:border-blue-700/30 hover:shadow-[0_20px_70px_rgba(22,101,52,0.14)] sm:h-20 sm:w-56"
+          className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white shadow-[0_16px_50px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:border-blue-700/30 hover:shadow-[0_20px_70px_rgba(22,101,52,0.14)]"
         >
           <Image
-            src="/sala-brick-logo.png"
+            src="/sala-brick-profile.png"
             alt="Sala Brick Fitness Brothers logo"
             fill
-            sizes="224px"
+            sizes="112px"
             className="object-contain p-3"
           />
         </a>
 
         <div>
           <p className="text-sm font-semibold text-neutral-900">
-            Creat pentru educatie nutritionala si fitness
+            Creat pentru educație nutrițională și fitness
           </p>
 
           <p className="mt-1 text-xs leading-5 text-neutral-500">
-            Estimari realiste, explicatii simple si ajustari treptate.
+            Estimări realiste, explicații simple și ajustări treptate.
           </p>
 
           <a
@@ -53,16 +55,9 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-      <div className="relative h-28 w-28 overflow-hidden rounded-[1.75rem] border border-neutral-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.10)] sm:h-44 sm:w-44 sm:rounded-[2rem]">
-        <Image
-          src="/am-logo.png"
-          alt="Alexandru Mihai logo"
-          fill
-          priority
-          sizes="176px"
-          className="object-contain p-2"
-        />
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+      <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-blue-50 to-blue-100 shadow-[0_20px_70px_rgba(29,78,216,0.12)] sm:h-44 sm:w-44 sm:rounded-[2rem]">
+        <HeroGraphic className="h-full w-full p-3" />
       </div>
 
       <div>
@@ -78,20 +73,22 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
           href={instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex rounded-full border border-blue-700/15 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800 transition hover:border-blue-700/30 hover:bg-blue-100"
+          aria-label="Instagram: @alecsmihai"
+          className="mt-3 inline-flex items-center gap-2 rounded-full border border-blue-700/15 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800 transition hover:border-blue-700/30 hover:bg-blue-100"
         >
-          Instagram: @alecsmihai
+          <MinimalIcon name="instagram" className="h-4 w-4" />
+          @alecsmihai
         </a>
 
         <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-600">
-          Calculator BMR / TDEE construit pentru estimari realiste, clare si
-          usor de folosit.
+          Calculator BMR / TDEE construit pentru estimări realiste, clare și
+          ușor de folosit.
         </p>
 
         <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-500">
-          Pe intelesul tuturor: estimeaza rata metabolica bazala (caloriile
-          arse in repaus) si necesarul energetic zilnic total (cat consumi
-          intr-o zi).
+          Pe înțelesul tuturor: estimează rata metabolică bazală (caloriile
+          arse în repaus) și necesarul energetic zilnic total (cât consumi
+          într-o zi).
         </p>
       </div>
     </div>

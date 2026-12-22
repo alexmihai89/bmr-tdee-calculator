@@ -19,7 +19,7 @@ export default function Home() {
               </span>
 
               <span className="rounded-full border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-500 md:px-4">
-                Estimari, nu valori absolute
+                Estimări, nu valori absolute
               </span>
             </div>
           </div>
@@ -27,30 +27,30 @@ export default function Home() {
           <div className="mt-7 grid gap-6 lg:mt-10">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-700">
-                Calculator calorii, activitate si hidratare
+                Calculator calorii, activitate și hidratare
               </p>
 
               <h1 className="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-neutral-950 md:mt-4 md:text-6xl">
-                Calculeaza. Intelege. Progreseaza.
+                Calculează. Înțelege. Progresează.
               </h1>
 
               <p className="mt-4 max-w-2xl text-lg font-medium leading-7 text-neutral-800 md:text-xl">
-                Un punct de pornire clar pentru nutritie, activitate si progres.
+                Un punct de pornire clar pentru nutriție, activitate și progres.
               </p>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 md:text-base md:leading-7">
-                Estimeaza necesarul caloric zilnic, TDEE, macro-uri si
-                hidratare pe baza stilului tau de viata, pasilor,
-                antrenamentelor si obiectivului.
+                Estimează necesarul caloric zilnic, TDEE, macro-uri și
+                hidratare pe baza stilului tău de viață, pașilor,
+                antrenamentelor și obiectivului.
               </p>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-500 md:text-base md:leading-7">
-                Pe intelesul tuturor:{" "}
+                Pe înțelesul tuturor:{" "}
                 <span className="font-semibold text-neutral-700">BMR</span> este
-                rata metabolica bazala, adica energia arsa in repaus, iar{" "}
+                rata metabolică bazală, adică energia arsă în repaus, iar{" "}
                 <span className="font-semibold text-neutral-700">TDEE</span> este
-                necesarul energetic zilnic total, adica tot ce consumi intr-o zi
-                obisnuita.
+                necesarul energetic zilnic total, adică tot ce consumi într-o zi
+                obișnuită.
               </p>
             </div>
 
@@ -62,12 +62,12 @@ export default function Home() {
 
                 <div>
                   <h2 className="text-base font-semibold text-neutral-950">
-                    Estimari realiste, explicatii simple
+                    Estimări realiste, explicații simple
                   </h2>
 
                   <p className="mt-2 text-sm leading-6 text-neutral-600">
-                    Rezultatele sunt gandite ca punct de pornire. Ajustarea se
-                    face dupa progres, energie, aderenta si performanta.
+                    Rezultatele sunt gândite ca punct de pornire. Ajustarea se
+                    face după progres, energie, aderență și performanță.
                   </p>
                 </div>
               </div>
@@ -87,7 +87,7 @@ export default function Home() {
               </div>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Varsta, inaltime, greutate, pasi, job, activitate si
+                Vârstă, înălțime, greutate, pași, job, activitate și
                 antrenamente.
               </p>
             </div>
@@ -99,12 +99,12 @@ export default function Home() {
                 </div>
 
                 <p className="text-sm font-semibold text-neutral-950">
-                  2. Primesti o estimare
+                  2. Primești o estimare
                 </p>
               </div>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                BMR, TDEE, target caloric, macro-uri, hidratare si interval
+                BMR, TDEE, target caloric, macro-uri, hidratare și interval
                 realist.
               </p>
             </div>
@@ -116,12 +116,12 @@ export default function Home() {
                 </div>
 
                 <p className="text-sm font-semibold text-neutral-950">
-                  3. Ajustezi dupa progres
+                  3. Ajustezi după progres
                 </p>
               </div>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Urmareste 2-3 saptamani media greutatii, energia si aderenta.
+                Urmărește 2-3 săptămâni media greutății, energia și aderența.
               </p>
             </div>
           </div>
@@ -147,8 +147,8 @@ export default function Home() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Consumul real poate varia in functie de somn, stres, digestie,
-                retentie de apa, acuratetea pasilor si intensitatea reala a
+                Consumul real poate varia în funcție de somn, stres, digestie,
+                retenție de apă, acuratețea pașilor și intensitatea reală a
                 antrenamentelor.
               </p>
             </div>
@@ -159,12 +159,12 @@ export default function Home() {
               </div>
 
               <h2 className="mt-4 text-lg font-semibold text-neutral-950">
-                Ajustare treptata
+                Ajustare treptată
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Daca dupa 2-3 saptamani progresul nu merge in directia dorita,
-                ajusteaza cu aproximativ 100-200 kcal pe zi.
+                Dacă după 2-3 săptămâni progresul nu merge în direcția dorită,
+                ajustează cu aproximativ 100-200 kcal pe zi.
               </p>
             </div>
 
@@ -174,20 +174,20 @@ export default function Home() {
               </div>
 
               <h2 className="mt-4 text-lg font-semibold text-neutral-950">
-                Siguranta
+                Siguranță
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Calculatorul nu ofera diagnostic medical. In caz de diabet,
-                sarcina, afectiuni metabolice, tratamente medicale sau istoric
-                de tulburari alimentare, cere ghidaj specializat.
+                Calculatorul nu oferă diagnostic medical. În caz de diabet,
+                sarcină, afecțiuni metabolice, tratamente medicale sau istoric
+                de tulburări alimentare, cere ghidaj specializat.
               </p>
             </div>
           </div>
 
           <details className="group mt-6 rounded-3xl border border-neutral-200 bg-white p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-neutral-950">
-              Cum calculam estimarile
+              Cum calculăm estimările
               <span className="text-sm font-medium text-blue-700 transition group-open:rotate-180">
                 <MinimalIcon name="trend" className="h-5 w-5" />
               </span>
@@ -196,32 +196,32 @@ export default function Home() {
             <div className="mt-4 grid gap-3 text-sm leading-6 text-neutral-600">
               <p>
                 <span className="font-semibold text-neutral-950">BMR</span> este
-                estimat cu formula Mifflin-St Jeor, pe baza sexului, varstei,
-                inaltimii si greutatii.
+                estimat cu formula Mifflin-St Jeor, pe baza sexului, vârstei,
+                înălțimii și greutății.
               </p>
 
               <p>
                 <span className="font-semibold text-neutral-950">TDEE</span> nu
-                foloseste un singur multiplicator de activitate. Insumeaza BMR,
-                activitatea zilnica (pasi, job si miscare generala) si
-                antrenamentele, aduse la o medie zilnica. Pasii, jobul si
-                nivelul de activitate sunt ajustate intre ele ca sa nu numere de
-                doua ori aceeasi miscare.
+                folosește un singur multiplicator de activitate. Însumează BMR,
+                activitatea zilnică (pași, job și mișcare generală) și
+                antrenamentele, aduse la o medie zilnică. Pașii, jobul și
+                nivelul de activitate sunt ajustate între ele ca să nu numere de
+                două ori aceeași mișcare.
               </p>
 
               <p>
                 <span className="font-semibold text-neutral-950">
-                  Target, macro si hidratare
+                  Target, macro și hidratare
                 </span>{" "}
-                pornesc de la TDEE: obiectivul seteaza un deficit sau surplus
-                moderat, proteinele si grasimile sunt estimate pe kilogram, iar
-                carbohidratii completeaza energia ramasa.
+                pornesc de la TDEE: obiectivul setează un deficit sau surplus
+                moderat, proteinele și grăsimile sunt estimate pe kilogram, iar
+                carbohidrații completează energia rămasă.
               </p>
 
               <p className="text-neutral-500">
-                Constantele folosite sunt repere conservatoare, calibrate ca sa
-                reduca riscul de supraestimare. Sunt estimari, nu valori
-                validate clinic, si se ajusteaza dupa progresul real.
+                Constantele folosite sunt repere conservatoare, calibrate ca să
+                reducă riscul de supraestimare. Sunt estimări, nu valori
+                validate clinic, și se ajustează după progresul real.
               </p>
             </div>
           </details>
@@ -230,19 +230,19 @@ export default function Home() {
         <DisclaimerSection />
 
         <footer className="rounded-[2rem] border border-neutral-200 bg-white/85 p-5 shadow-[0_20px_80px_rgba(15,23,42,0.06)] backdrop-blur md:p-7">
-          <div className="grid gap-6 lg:grid-cols-[1fr_1fr_1fr] lg:items-start">
-            <div>
+          <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:items-start">
+            <div className="lg:col-span-2">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">
                 BMR TDEE Calculator
               </p>
 
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-950">
-                Nutritie, activitate si progres intr-un format clar.
+                Nutriție, activitate și progres într-un format clar.
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-neutral-500">
-                Creat pentru clienti de sala si populatia generala care vor
-                estimari realiste, nu promisiuni rapide.
+                Creat pentru clienți de sală și populația generală care vor
+                estimări realiste, nu promisiuni rapide.
               </p>
             </div>
 
@@ -256,24 +256,26 @@ export default function Home() {
                   href="https://www.instagram.com/alecsmihai?igsh=YjQ2MHB1dXpsc3hq&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram: @alecsmihai"
                   className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-700 shadow-sm transition hover:border-blue-700/25 hover:bg-blue-50/50"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-                    <MinimalIcon name="info" className="h-4 w-4" />
+                    <MinimalIcon name="instagram" className="h-4 w-4" />
                   </span>
-                  Instagram: @alecsmihai
+                  @alecsmihai
                 </a>
 
                 <a
-                  href="https://salabrick.ro/"
+                  href="https://www.instagram.com/sangymbrick?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw=="
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram Sala Brick: @sangymbrick"
                   className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-700 shadow-sm transition hover:border-blue-700/25 hover:bg-blue-50/50"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-                    <MinimalIcon name="activity" className="h-4 w-4" />
+                    <MinimalIcon name="instagram" className="h-4 w-4" />
                   </span>
-                  salabrick.ro
+                  @sangymbrick
                 </a>
               </div>
             </div>
@@ -288,8 +290,8 @@ export default function Home() {
                   </div>
 
                   <p className="text-xs leading-5 text-amber-900/80">
-                    Rezultatele sunt estimari orientative si nu inlocuiesc
-                    evaluarea medicala sau nutritionala individuala.
+                    Rezultatele sunt estimări orientative și nu înlocuiesc
+                    evaluarea medicală sau nutrițională individuală.
                   </p>
                 </div>
               </div>
@@ -298,7 +300,7 @@ export default function Home() {
 
           <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-5 text-xs leading-5 text-neutral-500 md:flex-row md:items-center md:justify-between">
             <p>© BMR TDEE Calculator by Alexandru Mihai.</p>
-            <p>Un punct de pornire clar pentru nutritie, activitate si progres.</p>
+            <p>Un punct de pornire clar pentru nutriție, activitate și progres.</p>
           </div>
         </footer>
       </section>
