@@ -1,6 +1,7 @@
 // components/BrandLogo.tsx
 
 import Image from "next/image";
+import { HeroGraphic } from "@/components/HeroGraphic";
 import { MinimalIcon } from "@/components/MinimalIcon";
 
 const gymWebsiteUrl = "https://salabrick.ro/";
@@ -56,14 +57,7 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
       <div className="relative h-28 w-28 overflow-hidden rounded-[1.75rem] border border-neutral-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.10)] sm:h-44 sm:w-44 sm:rounded-[2rem]">
-        <Image
-          src="/am-logo.png"
-          alt="Alexandru Mihai logo"
-          fill
-          priority
-          sizes="176px"
-          className="object-contain p-2"
-        />
+        <HeroGraphic className="h-full w-full" />
       </div>
 
       <div>
