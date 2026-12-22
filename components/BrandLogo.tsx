@@ -21,13 +21,13 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Deschide site-ul Sala Brick Fitness Brothers"
-          className="relative h-16 w-48 shrink-0 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-[0_16px_50px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:border-blue-700/30 hover:shadow-[0_20px_70px_rgba(22,101,52,0.14)] sm:h-20 sm:w-56"
+          className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white shadow-[0_16px_50px_rgba(15,23,42,0.08)] transition hover:-translate-y-0.5 hover:border-blue-700/30 hover:shadow-[0_20px_70px_rgba(22,101,52,0.14)]"
         >
           <Image
             src="/sala-brick-profile.png"
             alt="Sala Brick Fitness Brothers logo"
             fill
-            sizes="224px"
+            sizes="112px"
             className="object-contain p-3"
           />
         </a>
