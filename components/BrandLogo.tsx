@@ -55,9 +55,9 @@ export function BrandLogo({ variant = "hero" }: BrandLogoProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-      <div className="relative h-28 w-28 overflow-hidden rounded-[1.75rem] border border-neutral-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.10)] sm:h-44 sm:w-44 sm:rounded-[2rem]">
-        <HeroGraphic className="h-full w-full" />
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+      <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-blue-50 to-blue-100 shadow-[0_20px_70px_rgba(29,78,216,0.12)] sm:h-44 sm:w-44 sm:rounded-[2rem]">
+        <HeroGraphic className="h-full w-full p-3" />
       </div>
 
       <div>

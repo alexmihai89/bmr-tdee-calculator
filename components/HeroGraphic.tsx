@@ -1,9 +1,10 @@
 // components/HeroGraphic.tsx
 
 /**
- * On-brand illustration for the hero frame: a calculator with a small upward
- * trend on its screen, in the app's blue palette. Pure SVG, so it scales
- * crisply at any size and ships no extra image asset.
+ * On-brand illustration for the hero tile: a calculator with a small upward
+ * trend on its screen, in the app's blue palette. Transparent background — the
+ * tile's own gradient shows through — so it never letterboxes. Pure SVG, so it
+ * scales crisply at any size and ships no extra image asset.
  */
 export function HeroGraphic({
   className = "h-full w-full",
@@ -18,15 +19,6 @@ export function HeroGraphic({
       aria-label="Ilustrație: calculator pentru estimarea caloriilor"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <linearGradient id="hero-graphic-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#eff6ff" />
-          <stop offset="1" stopColor="#dbeafe" />
-        </linearGradient>
-      </defs>
-
-      <rect width="200" height="200" fill="url(#hero-graphic-bg)" />
-
       {/* Soft accent ring behind the calculator */}
       <circle
         cx="142"
